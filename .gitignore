@@ -1,0 +1,9 @@
+.venv/
+.smoke/
+__pycache__/
+.ipynb_checkpoints/
+checkpoints/
+data/
+*.npz
+.full/
+.venv-tunix/

@@ -1,0 +1,52 @@
+# MEMORY: jax-tutorial
+
+## Active Handoff State
+- **Last host:** Claude Code, 2026-12-08 (fifth session). Git repo initialised 2026-12-08; GitHub repo
+  `jggomez/jax-tutorial-from-scratch` (private) requested by the owner. A hook forbids
+  commits on `main`: work on `feature/*` branches and open a pull request.
+- **Task:** JAX course (plan: `docs/jax-course/PLAN.md`; status table: `README.md`).
+- **Done:** all sixteen notebooks are written. 15 and 16 were added this session in
+  `src/`, built to their lab folders, and both **pass the smoke run**
+  (`.venv-tunix/bin/python tools/build_notebooks.py --run 15 16`; 69 s and 52 s).
+  - 15: guessing-game `BaseTaskEnv` + `ConversationAgentBase`, scripted players through
+    Tunix's `TrajectoryCollectEngine`, token-budget figure, `AgenticGRPOLearner`, then
+    `BaseTool`/`ToolAgent`/`ToolEnvironment` with the #2050 fix and a short tool training.
+    Its pieces (env, agent, tool call, one training step) were also run with the real
+    Qwen2.5-0.5B on CPU in scratch scripts; the notebook itself only in smoke mode.
+  - 16: DPO by hand + `DPOTrainer`, ORPO, then `LogitStrategy`/`DistillationTrainer` with a
+    layer-dropped student; loads the model in float32. Real model checked only for the
+    float32 load and the default answer style ("17 + 25 equals 42.").
+  - Full-size hyperparameters, runtimes and learning results of 13-16 are untested.
+- **Next steps, in order:**
+  1. **Memory fix in 16: applied 2026-12-08, smoke passes (63 s), not measured on the real
+     model.** `train_student` now returns `(student, losses)` with `losses` a dict of
+     arrays (`train`, `eval`, `kl_message`); the trainer dies with the call, `gc.collect()`
+     after each run, `del student_probe` after its statistics. Before the fix a reduced
+     real-model run reached 13 GB on the Mac (estimate at full size: about 15 GB on GPU).
+     The first Colab run of 16 should watch GPU memory to confirm the saving.
+  2. Reduced real-model runs: `scratchpad/make_reduced.py` was a throwaway; recreate it if
+     needed (patch the size constants, run nbconvert without `SMOKE`). **Do not run float32
+     full fine-tuning of the real model on the Mac** (8 GB; the owner may be recording the
+     screen): check memory first, or leave it for Colab.
+  3. Optional: full-size 13 on the Mac CPU; with `load_dtype="float32"` CPU generation is
+     several times faster than bfloat16, which may make reduced runs of 13-15 practical.
+  4. Owner runs 09-16 on Colab Pro and reports errors (install cell never executed).
+- **How 12-16 are built:** same install cell; `mesh` with Auto axes; `load_model()` +
+  `randomize_for_smoke()`; `SMOKE` shrinks steps; asserts on mechanical facts in both modes;
+  sections Goal, Prerequisites, Runtime, Install, theory with a comparison table, code,
+  plots, Common pitfalls, Exercises, Solutions, References, Next link.
+- **Out of scope here:** the RewardLab app (separate repo and plan after the course).
+
+## Key Architecture & Conventions Summary
+- Sources are `src/<NN_name>.py` (jupytext percent); each builds to its lab folder
+  `<NN_name>/<NN_name>.ipynb`, beside `README.md`, `THEORY.md` and `figures/`.
+  Never edit the `.ipynb` directly.
+  See [architecture.md](./architecture.md).
+- Two local environments: `.venv` (parts 1-2) and `.venv-tunix` (part 3).
+- Course text and code in English; chat with the owner in Spanish.
+- Verified API facts and traps: [conventions.md](./conventions.md).
+- Tunix 0.1.8 API, with what was run and what was only read: [tunix-api.md](./tunix-api.md).
+
+## Recent Daily Logs Index
+- [2026-12-08.md](./log/2026-12-08.md)
+- [2026-12-07.md](./log/2026-12-07.md)
