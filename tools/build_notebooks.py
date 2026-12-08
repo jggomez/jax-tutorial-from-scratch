@@ -28,6 +28,8 @@ def build(source: Path) -> Path:
     notebook = jupytext.read(source)
     notebook.metadata["kernelspec"] = KERNELSPEC
     notebook.metadata.pop("jupytext", None)
+    for index, cell in enumerate(notebook.cells):
+        cell["id"] = f"cell-{index:03d}"          # stable ids: a rebuild of an unchanged source changes nothing
     target = ROOT / source.stem / f"{source.stem}.ipynb"
     target.parent.mkdir(parents=True, exist_ok=True)
     jupytext.write(notebook, target, fmt="ipynb")

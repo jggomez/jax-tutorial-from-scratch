@@ -28,8 +28,14 @@
      needed (patch the size constants, run nbconvert without `SMOKE`). **Do not run float32
      full fine-tuning of the real model on the Mac** (8 GB; the owner may be recording the
      screen): check memory first, or leave it for Colab.
-  3. Optional: full-size 13 on the Mac CPU; with `load_dtype="float32"` CPU generation is
-     several times faster than bfloat16, which may make reduced runs of 13-15 practical.
+  3. **LoRA training of 13 does not fit the Mac either (tried 2026-12-08).** A reduced script
+     run (batch 4, 40 steps, default bfloat16 load) passed the first ten code cells with the
+     real model (load, dataset, prompt, baseline evaluation 0.0 exact match, LoRA applied,
+     8,798,208 trainable parameters), then the first training step pushed swap from 7 to
+     13 GB with the process at 17% CPU; it was killed after 13 minutes with no step logged.
+     An RSS limit does **not** guard this on macOS (RSS stayed near 340 MB while memory went
+     to the compressor and swap): watch `sysctl vm.swapusage` instead. Leave real-model
+     training of 13-16 for Colab.
   4. Owner runs 09-16 on Colab Pro and reports errors (install cell never executed).
 - **How 12-16 are built:** same install cell; `mesh` with Auto axes; `load_model()` +
   `randomize_for_smoke()`; `SMOKE` shrinks steps; asserts on mechanical facts in both modes;

@@ -341,8 +341,8 @@ if not SMOKE:
 
 # %% [markdown]
 # **Perplexity** is `exp(loss)`: the effective number of characters the model
-# is choosing between at each step. It starts at the vocabulary size (65) and
-# should end below 5.
+# is choosing between at each step. It starts at the vocabulary size (65); the
+# assert above asks for a loss below 1.7, which is a perplexity below 5.5.
 #
 # Each batch is processed independently from a zero carry. This is truncated
 # backpropagation through time with window `SEQ_LEN`: the model never learns

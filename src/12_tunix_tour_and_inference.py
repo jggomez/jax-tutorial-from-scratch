@@ -472,7 +472,8 @@ assert len(set(with_seeds)) > 1, "expected different samples for different seeds
 # (notebook 14) samples several answers per prompt and learns from the
 # differences between them. If every answer is identical there is nothing to
 # learn from. Tunix issue #2398 reports exactly this for the agentic learner
-# of notebook 15, where the default configuration passes no seed.
+# of notebook 15, where the default configuration passes no seed. Single-turn GRPO
+# (notebook 14) has it too: every training step reuses the same key.
 #
 # A small wrapper that passes a new seed on every call is all it takes:
 

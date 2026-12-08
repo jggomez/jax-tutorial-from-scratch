@@ -298,7 +298,7 @@ print(f"parameters: {parameter_count:,}")
 #   residual branch. It trains more stably than the original post-norm layout.
 # - **Learned position embeddings.** Attention itself is order-blind, so the
 #   position has to be added to the input. Larger models use rotary embeddings
-#   (RoPE) instead; Gemma, which you fine-tune in Part 3, is one of them.
+#   (RoPE) instead; Qwen2.5, which you fine-tune in Part 3, is one of them.
 # - **Weight tying.** The same matrix embeds tokens and scores them at the
 #   output, which saves parameters and usually helps small models.
 
@@ -461,8 +461,8 @@ def generate_naive(model, key, prompt, length, temperature=0.8, top_k=40):
 #
 # That is what `CausalSelfAttention.decode` does: write the new key and value
 # into slot `position` of a fixed-size cache, then attend over the filled
-# slots. Every production LLM server works this way, and Tunix's sampler has
-# a `kv_cache_size` setting for exactly this buffer.
+# slots. Every production LLM server works this way, and Tunix's sampler takes
+# a `CacheConfig(cache_size=...)` for exactly this buffer.
 
 # %%
 @nnx.jit(static_argnums=3)
