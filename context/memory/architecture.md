@@ -3,7 +3,7 @@
 - Sources are flat: `src/<NN_name>.py`, 01-06 JAX core, 07-11 Flax NNX, 12-16 Tunix (all written).
 - One folder per lab at the root, `<NN_name>/`: the generated `<NN_name>.ipynb`, `README.md`,
   `THEORY.md` (detailed theory, Mermaid + LaTeX) and `figures/` (`make_figures.py` + PNGs).
-- GitHub: `jggomez/jax-tutorial-from-scratch` (private), branch `main`.
+- GitHub: `jggomez/jax-tutorial-from-scratch` (public since 2026-12-08), branch `main`.
 - `tools/build_notebooks.py`: converts sources to `<NN_name>/<NN_name>.ipynb`; `--run <prefix>`
   executes them with `SMOKE=1` into `.smoke/`. `tools/show_outputs.py <prefix>` prints outputs.
 - Every notebook reads `SMOKE = os.environ.get("SMOKE") == "1"` to shrink data and steps.

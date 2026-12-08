@@ -2,7 +2,7 @@
 
 ## Active Handoff State
 - **Last host:** Claude Code, 2026-12-08 (fifth session). Git repo initialised 2026-12-08; GitHub repo
-  `jggomez/jax-tutorial-from-scratch` (private) requested by the owner. A hook forbids
+  `jggomez/jax-tutorial-from-scratch` (public). A hook forbids
   commits on `main`: work on `feature/*` branches and open a pull request.
 - **Task:** JAX course (plan: `docs/jax-course/PLAN.md`; status table: `README.md`).
 - **Repo:** pull request 1 (`feature/course-labs` to `main`) holds the whole course: one
