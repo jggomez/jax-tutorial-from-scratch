@@ -5,6 +5,10 @@
   `jggomez/jax-tutorial-from-scratch` (private) requested by the owner. A hook forbids
   commits on `main`: work on `feature/*` branches and open a pull request.
 - **Task:** JAX course (plan: `docs/jax-course/PLAN.md`; status table: `README.md`).
+- **Repo:** pull request 1 (`feature/course-labs` to `main`) holds the whole course: one
+  folder per lab with notebook, `README.md`, `THEORY.md` and `figures/`. The owner merges.
+  Theory docs were written by subagents from the sources; 160 reference URLs link-checked;
+  Mermaid/LaTeX rendering on GitHub not checked in a browser.
 - **Done:** all sixteen notebooks are written. 15 and 16 were added this session in
   `src/`, built to their lab folders, and both **pass the smoke run**
   (`.venv-tunix/bin/python tools/build_notebooks.py --run 15 16`; 69 s and 52 s).
@@ -36,6 +40,14 @@
      An RSS limit does **not** guard this on macOS (RSS stayed near 340 MB while memory went
      to the compressor and swap): watch `sysctl vm.swapusage` instead. Leave real-model
      training of 13-16 for Colab.
+  5. **Open review findings in the sources (not fixed, owner to decide):** 08 restores
+     `latest_step()` while Orbax keeps the two *best* checkpoints (assert may fail if the
+     last epoch is not among them); 15 lines 834-837 assume every episode logs an env step
+     (false at full size if a first turn exhausts the token budget); 03 `newton_sqrt` uses
+     an absolute 1e-6 tolerance in float32 and would not stop for large targets; 07
+     evaluates 9,984 of 10,000 test images; 05 exercise 3 solution never calls its helper;
+     06 line 362 mentions a Kaggle TPU "used later" that no lab uses; GPU runtimes quoted
+     in 10, 11, 14 are estimates.
   4. Owner runs 09-16 on Colab Pro and reports errors (install cell never executed).
 - **How 12-16 are built:** same install cell; `mesh` with Auto axes; `load_model()` +
   `randomize_for_smoke()`; `SMOKE` shrinks steps; asserts on mechanical facts in both modes;
